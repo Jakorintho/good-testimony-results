@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Good Testimony School Kitengela | Results Analysis</title>
+<style>
+:root{--purple:#35145f;--purple2:#5c2a91;--lilac:#f1eafb;--ink:#251b31;--muted:#766d80;--line:#e8e1ef;--white:#fff;--green:#16794b}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 Inter,system-ui,Arial;background:#f7f5fa;color:var(--ink)}
+header{background:linear-gradient(115deg,#291047,#5c2a91);color:white;padding:22px max(20px,calc((100% - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:800;letter-spacing:.04em}.brand small{display:block;font-weight:500;opacity:.8;letter-spacing:.02em}
+main{max-width:1200px;margin:24px auto;padding:0 18px}.hero{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:0 0 14px}.muted{color:var(--muted)}.pill{background:#eee4fa;color:var(--purple);padding:5px 10px;border-radius:99px;font-size:12px;font-weight:700}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}button,.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--purple);color:white;font-weight:700;cursor:pointer}button.secondary{background:#eee8f5;color:var(--purple)}button.active{background:var(--purple2);color:white}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.card,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 3px 12px #29104708}.metric{font-size:28px;font-weight:800;color:var(--purple)}.metric-label{font-size:13px;color:var(--muted)}
+.panel{margin:14px 0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:13px;font-weight:700;margin:9px 0 5px}input,select{width:100%;padding:10px;border:1px solid #d9d0e2;border-radius:8px;background:white;color:var(--ink)}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{background:#f5f0fa;color:var(--purple)}td input{min-width:65px;padding:7px}
+.bar{height:10px;border-radius:20px;background:#eee8f5;overflow:hidden}.bar span{display:block;height:100%;background:#7443a5}
+.notice{background:#fff8e8;border:1px solid #f0dca9;padding:12px;border-radius:10px;color:#6a4c12;font-size:13px}
+.hidden{display:none}.small{font-size:12px}.right{text-align:right}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.row{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}table{font-size:12px}th,td{padding:7px}}
+@media print{header,nav,.actions,.notice{display:none!important}body{background:white}.panel,.card{box-shadow:none;break-inside:avoid}main{max-width:none}}
+</style>
+</head>
+<body>
+<header><div class="brand">GOOD TESTIMONY <small>SCHOOL KITENGELA · QUEST FOR EXCELLENCE</small></div><div class="pill">ACADEMIC PORTAL · 2026</div></header>
+<main>
+<div class="hero"><div><h1>Results Analysis & Management</h1><div class="muted">Learner performance, marks entry and academic reporting</div></div><div class="pill">LOCAL DEMO VERSION</div></div>
+<div class="notice"><b>Important:</b> This is a test version. Records are saved only in this browser on this device. Do not enter real learner personal data or confidential marks until secure online accounts and a shared database are connected.</div>
+<nav>
+<button class="active" data-tab="dashboard">Dashboard</button><button class="secondary" data-tab="marks">Marks entry</button><button class="secondary" data-tab="learners">Learners</button><button class="secondary" data-tab="analysis">Analysis</button><button class="secondary" data-tab="reports">Reports</button>
+</nav>
+<section id="dashboard">
+<div class="cards">
+<div class="card"><div class="metric" id="learnerCount">0</div><div class="metric-label">Learners registered</div></div>
+<div class="card"><div class="metric" id="subjectCount">0</div><div class="metric-label">Subjects</div></div>
+<div class="card"><div class="metric" id="meanScore">—</div><div class="metric-label">Overall mean (%)</div></div>
+<div class="card"><div class="metric" id="enteredCount">0</div><div class="metric-label">Marks recorded</div></div>
+</div>
+<div class="grid2"><div class="panel"><h2>Performance by subject</h2><div id="subjectBars"></div></div><div class="panel"><h2>Quick actions</h2><p class="muted">Manage the sample class, enter marks and review performance.</p><div class="actions"><button onclick="showTab('marks')">Enter marks</button><button class="secondary" onclick="showTab('analysis')">View analysis</button><button class="secondary" onclick="showTab('learners')">Manage learners</button></div></div></div>
+</section>
+<section id="marks" class="hidden">
+<div class="panel"><h2>Enter learner marks</h2><div class="row"><div><label>Class</label><select id="classSelect"></select></div><div><label>Assessment</label><select id="assessment"><option>Term 1</option><option>Term 2</option><option>Term 3</option><option>End of Year</option></select></div><div><label>Subject</label><select id="subjectSelect"></select></div></div><div id="marksTable"></div><div class="actions"><button onclick="saveMarks()">Save marks</button><button class="secondary" onclick="exportCSV()">Export marks CSV</button></div></div>
+</section>
+<section id="learners" class="hidden">
+<div class="panel"><h2>Learner register</h2><div class="row"><div><label>Learner name</label><input id="newName" placeholder="Full name"></div><div><label>Admission number</label><input id="newAdm" placeholder="e.g. GTK001"></div><div><label>Class</label><select id="newClass"></select></div></div><div class="actions"><button onclick="addLearner()">Add learner</button><button class="secondary" onclick="resetDemo()">Restore sample data</button></div><div id="learnerTable"></div></div>
+</section>
+<section id="analysis" class="hidden">
+<div class="panel"><h2>Academic performance analysis</h2><div class="row"><div><label>Class</label><select id="analysisClass" onchange="renderAnalysis()"></select></div><div><label>Assessment</label><select id="analysisTerm" onchange="renderAnalysis()"><option>Term 1</option><option>Term 2</option><option>Term 3</option><option>End of Year</option></select></div><div><label>View</label><select id="analysisView" onchange="renderAnalysis()"><option>Subject performance</option><option>Learner performance</option></select></div></div><div id="analysisOutput"></div></div>
+</section>
+<section id="reports" class="hidden">
+<div class="panel"><h2>Reports</h2><p class="muted">Print a summary or export recorded marks for further work in Excel.</p><div class="actions"><button onclick="window.print()">Print / Save PDF</button><button class="secondary" onclick="exportCSV()">Download CSV</button></div><div id="reportSummary"></div></div>
+</section>
+<footer class="muted small" style="padding:20px 0">Good Testimony School Kitengela · Quest for Excellence · Results Analysis System prototype</footer>
+</main>
+<script>
+const subjects=["Mathematics","English","Kiswahili","Integrated Science","Social Studies","Religious Education"];
+const initial=[
+ {name:"Amina Wanjiku",adm:"GTK001",cls:"Grade 7"},
+ {name:"Brian Otieno",adm:"GTK002",cls:"Grade 7"},
+ {name:"Cynthia Njeri",adm:"GTK003",cls:"Grade 7"},
+ {name:"David Mwangi",adm:"GTK004",cls:"Grade 7"},
+ {name:"Esther Achieng",adm:"GTK005",cls:"Grade 7"},
+ {name:"Faith Kamau",adm:"GTK006",cls:"Grade 8"}
+];
+let learners=JSON.parse(localStorage.getItem("gt_learners")||"null")||initial;
+let marks=JSON.parse(localStorage.getItem("gt_marks")||"{}");
+const $=id=>document.getElementById(id);
+function persist(){localStorage.setItem("gt_learners",JSON.stringify(learners));localStorage.setItem("gt_marks",JSON.stringify(marks))}
+function key(adm,term,sub){return [adm,term,sub].join("|")}
+function classes(){return [...new Set(learners.map(x=>x.cls))].sort()}
+function fillSelect(id,arr){$(id).innerHTML=arr.map(x=>`<option>${esc(x)}</option>`).join("")}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showTab(t){document.querySelectorAll("main>section").forEach(x=>x.classList.add("hidden"));$(t).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>{b.className=b.dataset.tab===t?"active":"secondary"});renderAll()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function setup(){["classSelect","newClass","analysisClass"].forEach(id=>fillSelect(id,classes()));fillSelect("subjectSelect",subjects);renderAll()}
+function getScore(l,term,s){let v=marks[key(l.adm,term,s)];return v===""||v===undefined?null:Number(v)}
+function allScores(term,cls){let a=[];learners.filter(l=>!cls||l.cls===cls).forEach(l=>subjects.forEach(s=>{let v=getScore(l,term,s);if(v!==null&&Number.isFinite(v))a.push({l,s,v})}));return a}
+function renderDashboard(){let a=allScores("Term 1");$("learnerCount").textContent=learners.length;$("subjectCount").textContent=subjects.length;$("enteredCount").textContent=a.length;$("meanScore").textContent=a.length?(a.reduce((x,y)=>x+y.v,0)/a.length).toFixed(1)+"%":"—";
+$("subjectBars").innerHTML=subjects.map(s=>{let v=learners.map(l=>getScore(l,"Term 1",s)).filter(x=>x!==null);let m=v.length?v.reduce((a,b)=>a+b,0)/v.length:0;return `<p><b>${s}</b><span class="right muted" style="float:right">${v.length?m.toFixed(1)+"%":"No marks"}</span></p><div class="bar"><span style="width:${m}%"></span></div>`}).join("")}
+function renderMarks(){let cls=$("classSelect").value||classes()[0];let term=$("assessment").value,sub=$("subjectSelect").value;let rows=learners.filter(l=>l.cls===cls);$("marksTable").innerHTML=`<table><thead><tr><th>Admission No.</th><th>Learner</th><th>Mark / 100</th></tr></thead><tbody>${rows.map(l=>`<tr><td>${esc(l.adm)}</td><td>${esc(l.name)}</td><td><input type="number" min="0" max="100" step="0.1" data-adm="${esc(l.adm)}" value="${getScore(l,term,sub)??""}" placeholder="0–100"></td></tr>`).join("")}</tbody></table>`}
+function saveMarks(){let term=$("assessment").value,sub=$("subjectSelect").value,inputs=[...document.querySelectorAll("#marksTable input")];for(let i of inputs){let v=i.value;if(v!==""&&(Number(v)<0||Number(v)>100||!Number.isFinite(Number(v)))){alert("Enter marks from 0 to 100.");return}}inputs.forEach(i=>marks[key(i.dataset.adm,term,sub)]=i.value===""?"":Number(i.value));persist();renderAll();alert("Marks saved in this browser.");}
+function addLearner(){let name=$("newName").value.trim(),adm=$("newAdm").value.trim(),cls=$("newClass").value;if(!name||!adm){alert("Enter the learner name and admission number.");return}if(learners.some(l=>l.adm.toLowerCase()===adm.toLowerCase())){alert("Admission number already exists.");return}learners.push({name,adm,cls});$("newName").value="";$("newAdm").value="";persist();setup()}
+function renderLearners(){$("learnerTable").innerHTML=`<table><thead><tr><th>Admission No.</th><th>Learner</th><th>Class</th></tr></thead><tbody>${learners.map(l=>`<tr><td>${esc(l.adm)}</td><td>${esc(l.name)}</td><td>${esc(l.cls)}</td></tr>`).join("")}</tbody></table>`}
+function renderAnalysis(){let cls=$("analysisClass").value||classes()[0],term=$("analysisTerm").value,view=$("analysisView").value;if(view==="Subject performance"){let rows=subjects.map(s=>{let vals=learners.filter(l=>l.cls===cls).map(l=>getScore(l,term,s)).filter(v=>v!==null);return {s,n:vals.length,mean:vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null,high:vals.length?Math.max(...vals):null,low:vals.length?Math.min(...vals):null}});$("analysisOutput").innerHTML=`<table><tr><th>Subject</th><th>Entries</th><th>Mean</th><th>Highest</th><th>Lowest</th></tr>${rows.map(r=>`<tr><td>${r.s}</td><td>${r.n}</td><td>${r.mean===null?"—":r.mean.toFixed(1)}</td><td>${r.high??"—"}</td><td>${r.low??"—"}</td></tr>`).join("")}</table>`}else{let rows=learners.filter(l=>l.cls===cls).map(l=>{let vals=subjects.map(s=>getScore(l,term,s)).filter(v=>v!==null);return {l,n:vals.length,mean:vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null}}).sort((a,b)=>(b.mean??-1)-(a.mean??-1));$("analysisOutput").innerHTML=`<table><tr><th>Learner</th><th>Subjects entered</th><th>Mean</th></tr>${rows.map(r=>`<tr><td>${esc(r.l.name)}</td><td>${r.n}/${subjects.length}</td><td>${r.mean===null?"—":r.mean.toFixed(1)+"%"}</td></tr>`).join("")}</table>`}}
+function exportCSV(){let rows=[["Admission No","Learner","Class","Assessment","Subject","Mark"]];["Term 1","Term 2","Term 3","End of Year"].forEach(t=>learners.forEach(l=>subjects.forEach(s=>{let v=getScore(l,t,s);if(v!==null)rows.push([l.adm,l.name,l.cls,t,s,v])})));let csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="good-testimony-results.csv";a.click();URL.revokeObjectURL(a.href)}
+function resetDemo(){if(confirm("Restore sample learners and clear all locally saved marks?")){learners=initial;marks={};persist();setup()}}
+function renderAll(){renderDashboard();renderMarks();renderLearners();renderAnalysis();$("reportSummary").innerHTML=`<p><b>School:</b> Good Testimony School Kitengela</p><p><b>Academic year:</b> 2026</p><p><b>Learners:</b> ${learners.length}</p><p><b>Term 1 recorded marks:</b> ${allScores("Term 1").length}</p>`}
+["classSelect","assessment","subjectSelect"].forEach(id=>$(id).addEventListener("change",renderMarks));
+setup();
+</script>
+</body></html>
